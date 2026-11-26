@@ -4,6 +4,7 @@ import type { DefaultTheme, MarkdownOptions } from "vitepress";
 import { imageFigurePlugin } from "./markdown-image.ts";
 
 export { transformArticleTimes } from "./page-times.ts";
+export { stabilizeFeedItem } from "./feed-identity.ts";
 
 export interface NavItem {
   text: string;
@@ -23,6 +24,17 @@ export interface LicenseInfo {
   url: string;
 }
 
+/** giscus comments (https://giscus.app). Values come from the giscus.app configurator. */
+export interface GiscusConfig {
+  repo: `${string}/${string}`;
+  repoId: string;
+  category: string;
+  categoryId: string;
+  lang?: string;
+  reactionsEnabled?: boolean;
+  inputPosition?: "top" | "bottom";
+}
+
 export interface ThemeConfig {
   nav: {
     brand: { text: string; link: string };
@@ -33,6 +45,8 @@ export interface ThemeConfig {
   contacts?: ContactItem[];
   author?: string;
   license?: LicenseInfo;
+  /** Comments under articles; a page opts out with `comment: false` in its frontmatter. */
+  comment?: GiscusConfig;
   /**
    * VitePress local search. Pass the same `options.miniSearch` to `createTheme`
    * so the client reads the index the way it was built.

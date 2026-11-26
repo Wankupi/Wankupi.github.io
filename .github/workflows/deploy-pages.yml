@@ -27,7 +27,8 @@ jobs:
         with:
           repository: ${{ vars.ARTICLE_REPO }}
           path: docs/Article
-          fetch-depth: 1
+          # Full history: article dates and RSS guids are derived from git log
+          fetch-depth: 0
           token: ${{ secrets.ARTICLES_TOKEN }}
 
       - name: Setup Node

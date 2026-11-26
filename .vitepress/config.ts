@@ -1,7 +1,14 @@
 import { defineConfig } from "vitepress";
 import { RssPlugin, type RSSOptions } from "vitepress-plugin-rss";
 import { viteStaticCopy } from "vite-plugin-static-copy";
-import { type ThemeConfig, markdownConfig, splitIntoSections, transformArticleTimes } from "theme-kupi/config";
+import path from "node:path";
+import {
+  type ThemeConfig,
+  markdownConfig,
+  splitIntoSections,
+  stabilizeFeedItem,
+  transformArticleTimes
+} from "theme-kupi/config";
 import { miniSearch } from "./search.ts";
 
 const hostname = process.env["HOSTNAME"] || "https://www.wankupi.top";
@@ -9,8 +16,11 @@ const baseUrl = process.env["BASE_URL"] || "/";
 
 const title = "Wankupi's Website";
 
+const srcDir = path.resolve(import.meta.dirname, "../docs");
+const feedBaseUrl = (hostname + baseUrl).replace(/\/+$/, ""); // rss has repeated '//'
+
 const rssOptions: RSSOptions = {
-  baseUrl: (hostname + baseUrl).replace(/\/+$/, ""), // rss has repeated '//'
+  baseUrl: feedBaseUrl,
   title: title,
   copyright: "",
   author: {
@@ -18,8 +28,11 @@ const rssOptions: RSSOptions = {
   },
   icon: false,
   favicon: `${hostname}${baseUrl}/favicon.ico`,
-  filter(value, index, array) {
-    return value.url.startsWith("/Article/");
+  filter(value) {
+    if (!value.url.startsWith("/Article/")) return false;
+    // Articles moved with `git mv` keep their guid and pubDate.
+    stabilizeFeedItem(value, { srcDir, feedBaseUrl });
+    return true;
   }
 };
 
@@ -81,6 +94,12 @@ export default defineConfig<ThemeConfig>({
     license: {
       name: "CC BY-NC-SA 4.0",
       url: "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode"
+    },
+    comment: {
+      repo: "Wankupi/Wankupi.github.io",
+      repoId: "R_kgDOOngcOQ",
+      category: "Announcements",
+      categoryId: "DIC_kwDOOngcOc4C7xl1"
     },
     contacts: [
       {

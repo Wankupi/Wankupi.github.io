@@ -1,93 +1,23 @@
 <template>
-  <div class="card" id="article">
+  <div class="card" id="article" ref="article">
     <Content />
+    <GiscusComment />
   </div>
   <SearchHighlight />
-  <!-- <div class="card" id="Comment"></div> -->
 </template>
 
 <script setup lang="ts">
 import SearchHighlight from "@/components/SearchHighlight.vue";
-import { nextTick, onMounted } from "vue";
+import GiscusComment from "@/components/GiscusComment.vue";
+import { highlightCode } from "@/client/code-highlight";
+import { renderMath } from "@/client/math";
+import { onMounted, ref } from "vue";
 
-const loadMathJax = () => {
-  if ("MathJax" in window) {
-    window.MathJax.typesetPromise();
-    return;
-  }
-  var MathJax = {
-    startup: {
-      elements: ["#Comment", "#article"],
-      typeset: true,
-      output: "chtml"
-    },
-    tex: {
-      inlineMath: [["\\(", "\\)"]]
-    },
-    options: { enableMenu: false }
-  };
-  window.MathJax = MathJax;
-  const script = document.createElement("script");
-  script.src = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js";
-  script.async = true;
-  script.onload = () => {
-    window.MathJax.typesetPromise();
-  };
-  document.head.appendChild(script);
-};
+const article = ref<HTMLElement | null>(null);
 
-const loadComment = () => {
-  if (document.getElementById("Comment") === null) return;
-  const script = document.createElement("script");
-  script.src = "https://cdn.jsdelivr.net/npm/valine/dist/Valine.min.js";
-  script.async = true;
-  script.onload = () => {
-    new Valine({
-      el: "#Comment",
-      app_id: "0fXMSbCD7SIxO3z7u5j1VjkL-gzGzoHsz",
-      app_key: "eIi8ECHYotfQqPB4AQRI6nfi",
-      placeholder: "写下你的精彩评论！",
-      lang: "zh-CN",
-      visitor: true,
-      recordIP: true,
-      requiredFields: ["nick", "mail"]
-    });
-  };
-  document.head.appendChild(script);
-};
-
-onMounted(async () => {
-  loadMathJax();
-  loadComment();
-  const hljs = (
-    await import("https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/es/highlight.min.js")
-  ).default;
-  nextTick(() => {
-    document.querySelectorAll("#article pre code").forEach(async (e) => {
-      const match = e.className.match(/language-([^\s]+)/);
-      if (match) {
-        const lang = match[1];
-        if (!hljs.getLanguage(lang)) {
-          try {
-            const langModule = (
-              await import(
-                `https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/es/languages/${lang}.min.js`
-              )
-            ).default;
-            hljs.registerLanguage(lang, langModule);
-          } catch (err) {
-            console.warn(`Failed to load highlight.js language: ${lang}`, err);
-          }
-        }
-      }
-      hljs.highlightElement(e);
-    });
-  });
-  const style = document.createElement("link");
-  style.rel = "stylesheet";
-  style.href =
-    "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/styles/atom-one-dark.min.css";
-  document.head.appendChild(style);
+onMounted(() => {
+  renderMath(article.value);
+  highlightCode(article.value);
 });
 </script>
 

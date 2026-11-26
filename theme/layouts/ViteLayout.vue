@@ -24,7 +24,7 @@ let is_academic = computed(() => frontmatter.value.layout === "Academic");
       <template #article>
         <AcademicLayout v-if="is_academic" />
         <ArticleList v-else-if="frontmatter.layout === 'ArticleList'" />
-        <ArticleCard v-else />
+        <ArticleCard v-else :key="page.relativePath" />
       </template>
       <template v-if="is_academic" #sidebar>
         <PersonInfo />
