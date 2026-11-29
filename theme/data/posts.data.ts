@@ -6,7 +6,7 @@ import fs from "fs-extra";
 import matter from "gray-matter";
 import path from "node:path";
 import { normalizePath } from "vite";
-import { loadPersistentCache, resolveTimes, savePersistentCache } from "../time-utils.ts";
+import { loadPersistentCache, resolveTimes, savePersistentCache } from "../node/time-utils.ts";
 
 export interface Page {
   title: string;

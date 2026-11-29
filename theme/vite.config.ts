@@ -13,7 +13,7 @@ export default defineConfig({
   build: {
     cssCodeSplit: true,
     lib: {
-      entry: path.resolve(import.meta.dirname, "main.ts"),
+      entry: path.resolve(import.meta.dirname, "client/index.ts"),
       formats: ["es"],
       fileName: () => "main.js"
     },

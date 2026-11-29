@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const _moduleDir = path.dirname(fileURLToPath(import.meta.url));
-const _cacheFile = path.resolve(_moduleDir, "data/.posts-cache.json");
+const _cacheFile = path.resolve(_moduleDir, "../data/.posts-cache.json");
 
 /**
  * Pure moves (`git mv` without editing, similarity 100%) committed from this

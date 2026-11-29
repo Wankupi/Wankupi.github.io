@@ -14,7 +14,6 @@
     "include": [
         "**/*.ts",
         "**/*.vue",
-        "main.ts",
     ],
     "exclude": [
         "node_modules",

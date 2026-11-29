@@ -4,21 +4,21 @@
   "description": "",
   "main": "./dist/main.js",
   "module": "./dist/main.js",
-  "types": "./main.ts",
+  "types": "./client/index.ts",
   "imports": {
     "#posts-data": "./data/posts.data.ts"
   },
   "exports": {
     ".": {
-      "types": "./main.ts",
-      "development": "./main.ts",
+      "types": "./client/index.ts",
+      "development": "./client/index.ts",
       "production": "./dist/main.js",
       "import": "./dist/main.js",
       "default": "./dist/main.js"
     },
     "./config": {
-      "types": "./config.ts",
-      "import": "./config.ts"
+      "types": "./node/config.ts",
+      "import": "./node/config.ts"
     },
     "./data/posts.data": {
       "types": "./data/posts.data.ts",
@@ -27,8 +27,8 @@
   },
   "files": [
     "dist",
-    "main.ts",
-    "config.ts",
+    "client/index.ts",
+    "node",
     "data/posts.data.ts"
   ],
   "scripts": {

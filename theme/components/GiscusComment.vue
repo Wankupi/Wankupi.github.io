@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 import { colorMode } from "@/client/color-mode";
-import type { GiscusConfig, ThemeConfig } from "@/config";
+import type { GiscusConfig, ThemeConfig } from "@/node/config";
 import { useData } from "vitepress";
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 

@@ -3,7 +3,7 @@ import { initColorMode, colorMode } from "@/client/color-mode";
 import Header from "@/components/Header.vue";
 import SideNav from "@/components/SideNav.vue";
 import Footer from "@/components/Footer.vue";
-import type { ThemeConfig } from "@/config";
+import type { ThemeConfig } from "@/node/config";
 import { computed, onMounted, ref, watch } from "vue";
 import { useData, useRouter } from "vitepress";
 import { Icon } from "@iconify/vue";

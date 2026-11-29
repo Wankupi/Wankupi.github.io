@@ -6,7 +6,7 @@ import type { PageData, TransformPageContext } from "vitepress";
 import { resolveTimes, savePersistentCache } from "./time-utils.ts";
 
 const _moduleDir = path.dirname(fileURLToPath(import.meta.url));
-const _repoRoot = path.resolve(_moduleDir, "..");
+const _repoRoot = path.resolve(_moduleDir, "../..");
 
 /**
  * `transformPageData` hook: put the git create/update time of every article
