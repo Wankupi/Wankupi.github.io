@@ -42,9 +42,15 @@ onMounted(() => {
 }
 
 .card#article {
+  /* Long-form reading: slightly larger type, airy leading for CJK, softer-than-pure-black ink */
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: light-dark(#2b2b2b, #d4d4d4);
   text-indent: 2em;
-  line-height: 1.5;
-  word-break: break-all;
+  text-align: justify;
+  /* Wrap only when a word cannot fit, instead of breaking every English word mid-way */
+  overflow-wrap: anywhere;
   tab-size: 4;
 
   :deep() {
@@ -56,9 +62,14 @@ onMounted(() => {
       text-align: left;
       text-indent: 0;
       letter-spacing: 0.01em;
-      margin-top: 0.5rem;
-      // margin-bottom: 0.5rem;
+      line-height: 1.4;
+      color: light-dark(#111, #ececec);
+      /* More space above than below, so a heading groups with the text it introduces */
+      margin: 1.6em 0 0.6em;
       transition: color 0.2s;
+      &:first-child {
+        margin-top: 0;
+      }
       &:hover {
         color: var(--theme-color);
       }
@@ -145,7 +156,15 @@ onMounted(() => {
     }
 
     p {
-      margin: 0.3em 0;
+      margin: 0.6em 0;
+    }
+
+    strong {
+      color: light-dark(#111, #f2f2f2);
+    }
+
+    li + li {
+      margin-top: 0.25em;
     }
 
     blockquote {
