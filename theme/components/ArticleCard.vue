@@ -172,10 +172,33 @@ onMounted(() => {
     th {
       background: color-mix(in srgb, var(--theme-color) 10%, transparent);
     }
+    /* Section break: hairline fading out at both ends, with a small diamond in the middle */
     hr {
+      --hr-line: color-mix(in srgb, var(--theme-color) 45%, transparent);
+      position: relative;
+      overflow: visible;
+      height: 1px;
+      margin: 2.25em auto;
       border: none;
-      border-top: 2px solid color-mix(in srgb, var(--theme-color) 30%, transparent);
-      margin: 1.5em 0;
+      background: linear-gradient(
+        to right,
+        transparent,
+        var(--hr-line) 30%,
+        transparent calc(50% - 0.75em),
+        transparent calc(50% + 0.75em),
+        var(--hr-line) 70%,
+        transparent
+      );
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0.4em;
+        height: 0.4em;
+        background: color-mix(in srgb, var(--theme-color) 70%, transparent);
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
     }
 
     .vp-adaptive-theme[class^="language-"] {

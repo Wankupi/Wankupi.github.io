@@ -1,7 +1,7 @@
 <template>
   <!-- Hidden until giscus reports it loaded, so a failure leaves no trace (not even the <hr>) -->
   <div v-if="enabled" v-show="loaded" id="Comment">
-    <hr />
+    <div class="comment-divider" role="separator"></div>
     <div ref="container"></div>
   </div>
 </template>
@@ -105,5 +105,14 @@ watch([term, enabled], () => nextTick(render));
 <style scoped>
 #Comment {
   text-indent: 0;
+  margin-top: 3em;
+}
+
+/* Structural divider: a plain full-width neutral hairline, unlike the centered, fading section breaks inside the article.
+   giscus prints its own "N 条评论" header right below, so no label here. */
+.comment-divider {
+  height: 1px;
+  margin-bottom: 1.5em;
+  background: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
 }
 </style>
